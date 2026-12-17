@@ -1,0 +1,3 @@
+- insert:
+    - id: '@dsh-local/codex-page:view'
+      name: '@dsh-local/codex-page'

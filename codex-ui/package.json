@@ -1,0 +1,9 @@
+{
+  "name": "codex-ui-local",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@openai/codex": "0.178.0",
+    "@sunwu51/codexwebui": "1.0.3"
+  }
+}

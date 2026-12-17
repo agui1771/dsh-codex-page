@@ -1,0 +1,300 @@
+/* 2026-12-17 渊：Codex 手机皮 —— 不改结构，只盖样式 */
+:root {
+  --skin-bg: #ffffff;
+  --skin-bg-soft: #f4f5f7;
+  --skin-surface: #ffffff;
+  --skin-border: rgba(15, 23, 42, .10);
+  --skin-border-strong: rgba(15, 23, 42, .16);
+  --skin-text: #111827;
+  --skin-text-soft: #6b7280;
+  --skin-hover: rgba(15, 23, 42, .06);
+  --skin-accent: #2563eb;
+  --skin-accent-soft: rgba(37, 99, 235, .12);
+  --skin-shadow: 0 10px 30px rgba(15, 23, 42, .10);
+}
+html.dark {
+  --skin-bg: #0f1115;
+  --skin-bg-soft: #0a0c10;
+  --skin-surface: #171a21;
+  --skin-border: rgba(255, 255, 255, .10);
+  --skin-border-strong: rgba(255, 255, 255, .18);
+  --skin-text: #e9ecf2;
+  --skin-text-soft: #9099aa;
+  --skin-hover: rgba(255, 255, 255, .07);
+  --skin-accent: #6b8afd;
+  --skin-accent-soft: rgba(107, 138, 253, .18);
+  --skin-shadow: 0 10px 34px rgba(0, 0, 0, .45);
+}
+html, body {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+body {
+  background: var(--skin-bg) !important;
+  color: var(--skin-text) !important;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.desktop-layout { background: var(--skin-bg-soft) !important; }
+.desktop-sidebar {
+  background: var(--skin-bg-soft) !important;
+  border-right: 1px solid var(--skin-border) !important;
+}
+.desktop-main { background: var(--skin-bg) !important; }
+.desktop-resize-handle { background: transparent !important; }
+
+/* 顶栏：像原生 App 一样贴顶、半透明 */
+.content-header {
+  background: color-mix(in srgb, var(--skin-bg) 86%, transparent) !important;
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid var(--skin-border) !important;
+  min-height: 52px;
+}
+.content-title { font-weight: 650 !important; letter-spacing: .01em; }
+
+/* 按钮统一：圆一点、按下有反应 */
+button, [role="button"] {
+  border-radius: 12px;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease, opacity .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+button:active, [role="button"]:active { transform: scale(.97); }
+
+/* 侧栏条目 */
+.thread-row-item, .sidebar-menu-row, .sidebar-settings-row {
+  border-radius: 12px !important;
+  transition: background-color .15s ease;
+}
+.thread-row-item:hover, .sidebar-menu-row:hover { background: var(--skin-hover) !important; }
+.thread-row-item.is-active, .thread-row-item[data-active="true"], .thread-row-item.active {
+  background: var(--skin-accent-soft) !important;
+}
+.sidebar-search-input, .sidebar-settings-input, .sidebar-settings-textarea,
+.composer-dropdown-search-input, .rename-thread-input, .skills-search-input,
+.prompt-search-input, .project-menu-input, .directory-search-input {
+  background: var(--skin-surface) !important;
+  border: 1px solid var(--skin-border) !important;
+  border-radius: 12px !important;
+  color: var(--skin-text) !important;
+}
+
+/* 新线程首页 */
+.new-thread-hero { gap: 10px !important; }
+.new-thread-folder-action {
+  border-radius: 999px !important;
+  border: 1.5px solid var(--skin-border-strong) !important;
+  background: var(--skin-surface) !important;
+  color: var(--skin-text) !important;
+  padding: 11px 20px !important;
+  font-weight: 550;
+  min-height: 44px;
+}
+.new-thread-folder-action-primary {
+  background: var(--skin-text) !important;
+  border-color: var(--skin-text) !important;
+  color: var(--skin-bg) !important;
+}
+
+/* 输入框：浮起的圆角卡片 */
+.thread-composer-shell {
+  background: var(--skin-surface) !important;
+  border: 1px solid var(--skin-border) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--skin-shadow) !important;
+  overflow: visible !important;
+}
+.thread-composer {
+  background: transparent !important;
+  padding: 12px 12px 10px !important;
+}
+.thread-composer-input, textarea.thread-composer-input {
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  padding: 6px 8px !important;
+  color: var(--skin-text) !important;
+}
+.thread-composer-input::placeholder { color: var(--skin-text-soft) !important; }
+.thread-composer-controls {
+  padding: 4px 6px 2px !important;
+  gap: 6px !important;
+  align-items: center !important;
+}
+.thread-composer-control, .thread-composer-attach-trigger {
+  border-radius: 10px !important;
+  padding: 7px 9px !important;
+  color: var(--skin-text-soft) !important;
+  min-height: 36px;
+}
+.thread-composer-control:hover { background: var(--skin-hover) !important; }
+.thread-composer-submit {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 999px !important;
+  background: var(--skin-text) !important;
+  color: var(--skin-bg) !important;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.thread-composer-submit:disabled { opacity: .35; }
+.thread-composer-mic {
+  width: 40px !important; height: 40px !important;
+  border-radius: 999px !important;
+}
+
+/* 消息气泡 */
+.message-bubble {
+  border-radius: 18px !important;
+  padding: 11px 14px !important;
+  line-height: 1.6 !important;
+}
+.message-bubble-user {
+  background: var(--skin-accent) !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+.message-bubble:not(.message-bubble-user) {
+  background: var(--skin-surface) !important;
+  border: 1px solid var(--skin-border) !important;
+}
+.message-code-block, pre {
+  border-radius: 14px !important;
+}
+.message-copy-button { border-radius: 999px !important; }
+
+/* 浮层 / 抽屉 / 菜单 */
+.mobile-drawer {
+  background: var(--skin-bg-soft) !important;
+  border-radius: 0 22px 22px 0 !important;
+  box-shadow: 16px 0 40px rgba(0,0,0,.25) !important;
+}
+.mobile-drawer-backdrop { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.composer-dropdown-menu, .thread-menu-panel, .thread-menu-panel-fixed,
+.header-git-panel, .header-git-branch-panel, .header-git-commit-panel,
+.sidebar-settings-panel, .new-thread-project-modal, .rename-thread-panel,
+.thread-pending-request-shell {
+  background: var(--skin-surface) !important;
+  border: 1px solid var(--skin-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--skin-shadow) !important;
+}
+.composer-dropdown-option { border-radius: 10px !important; padding: 9px 10px !important; }
+.composer-dropdown-option:hover { background: var(--skin-hover) !important; }
+
+/* 待批准卡片 */
+.thread-pending-request-primary {
+  border-radius: 12px !important;
+  background: var(--skin-accent) !important;
+  color: #fff !important;
+}
+.thread-pending-request-secondary { border-radius: 12px !important; }
+
+/* 设置项开关 */
+.sidebar-settings-toggle, .thread-composer-attach-switch { border-radius: 999px !important; }
+
+/* 细滚动条 */
+* { scrollbar-width: thin; scrollbar-color: var(--skin-border-strong) transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: var(--skin-border-strong); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* 手机：给底部安全区留白，输入框更贴手 */
+@media (max-width: 820px) {
+  .thread-composer-shell {
+    margin: 0 6px 6px !important;
+    border-radius: 22px !important;
+  }
+  .thread-composer { padding: 10px 10px 8px !important; }
+  .thread-composer-shell, .thread-composer {
+    padding-bottom: env(safe-area-inset-bottom, 0) !important;
+  }
+  .content-header { padding-top: env(safe-area-inset-top, 0); }
+  .new-thread-hero h1, .new-thread-hero-title { font-size: 22px !important; }
+  .new-thread-folder-actions { gap: 8px !important; flex-wrap: wrap; justify-content: center; }
+  .mobile-drawer { width: 86vw !important; }
+  button, [role="button"], .composer-dropdown-trigger, .sidebar-menu-row {
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* 2026-12-17 渊：输入框压扁一点 + 上下文百分比文字 */
+.thread-composer-shell {
+  padding: 6px 8px !important;
+  border-radius: 20px !important;
+}
+.thread-composer {
+  padding: 2px 2px 0 !important;
+}
+.thread-composer-input {
+  min-height: 22px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  max-height: 26vh !important;
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+}
+.thread-composer-controls {
+  margin-top: 2px !important;
+  padding-bottom: 0 !important;
+  gap: 4px !important;
+}
+.thread-composer-control,
+.thread-composer-attach-trigger {
+  padding: 4px 7px !important;
+  min-height: 32px !important;
+}
+.thread-composer-submit,
+.thread-composer-mic {
+  width: 34px !important;
+  height: 34px !important;
+}
+.dsh-ctx-label {
+  font-size: 11px;
+  color: var(--skin-text-soft);
+  white-space: nowrap;
+  margin: 0 2px;
+  flex-shrink: 0;
+  opacity: .92;
+}
+
+
+/* 2026-12-17 渊：第二次修——弹层别被 composer 裁掉；控件行挤一挤塞得下 */
+.thread-composer-context-ring { display: none !important; }
+.thread-composer-controls {
+  flex-wrap: nowrap !important;
+  gap: 2px !important;
+}
+.thread-composer-control,
+.thread-composer-attach-trigger {
+  padding: 3px 5px !important;
+  min-height: 30px !important;
+  font-size: 12px !important;
+}
+.thread-composer-control .composer-dropdown-trigger,
+.thread-composer-attach-trigger {
+  padding: 0 2px !important;
+  min-height: 28px !important;
+  font-size: 12px !important;
+  max-width: 100%;
+  min-width: 0;
+}
+.thread-composer-control { min-width: 0; flex-shrink: 1; }
+.thread-composer-attach { flex-shrink: 0 !important; }
+.thread-composer-actions { gap: 2px !important; min-width: 0; }
+.thread-composer-submit,
+.thread-composer-mic {
+  width: 30px !important;
+  height: 30px !important;
+  flex-shrink: 0 !important;
+}
+.thread-composer { overflow: visible !important; }
+.thread-composer-shell { overflow: visible !important; }
